@@ -1,4 +1,5 @@
 import { assessments } from "@/data/mock-data"
+import { getQuestionSnapshot } from "@/lib/question-store"
 import type { Course, CourseFieldErrors, CourseInput } from "@/types/assesshub"
 
 export function normalizeCourseInput(input: CourseInput): CourseInput {
@@ -44,7 +45,11 @@ export function validateCourseInput(
 }
 
 export function getCourseDeletionReason(course: Course): string | null {
-  const hasDependencies = course.questionCount > 0 || course.assessmentCount > 0 ||
+  const questionSnapshot = getQuestionSnapshot()
+  if (!questionSnapshot.isReady || !questionSnapshot.canCheckRelationships) {
+    return "Question relationships cannot be verified yet. Keep this course or archive it until question data is available."
+  }
+  const hasDependencies = questionSnapshot.questions.some((question) => question.courseId === course.id) || course.assessmentCount > 0 ||
     assessments.some((assessment) => assessment.courseId === course.id)
 
   return hasDependencies

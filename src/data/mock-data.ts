@@ -1,4 +1,5 @@
 import type { Assessment, Course, Instructor } from "@/types/assesshub"
+import { sampleQuestions } from "@/data/sample-questions"
 
 // Prototype seed content. Course changes are persisted locally by the course store.
 export const semester = "Fall 2026"
@@ -18,7 +19,7 @@ export const courses: Course[] = [
     code: "CMPE431",
     title: "Computer Network Design and Application",
     studentCount: 48,
-    questionCount: 35,
+    questionCount: sampleQuestions.filter((question) => question.courseId === "cmpe431").length,
     assessmentCount: 4,
     color: "indigo",
     semester,
@@ -32,7 +33,7 @@ export const courses: Course[] = [
     code: "SWEN301",
     title: "Software Design and Architecture",
     studentCount: 36,
-    questionCount: 32,
+    questionCount: sampleQuestions.filter((question) => question.courseId === "swen301").length,
     assessmentCount: 3,
     color: "sky",
     semester,
@@ -46,7 +47,7 @@ export const courses: Course[] = [
     code: "ENGI401",
     title: "Project Management",
     studentCount: 52,
-    questionCount: 25,
+    questionCount: sampleQuestions.filter((question) => question.courseId === "engi401").length,
     assessmentCount: 2,
     color: "violet",
     semester,
@@ -60,7 +61,7 @@ export const courses: Course[] = [
     code: "ITEC427",
     title: "Human-Computer Interaction",
     studentCount: 41,
-    questionCount: 28,
+    questionCount: sampleQuestions.filter((question) => question.courseId === "itec427").length,
     assessmentCount: 3,
     color: "teal",
     semester,

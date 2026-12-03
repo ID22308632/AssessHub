@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { assessments, instructor, semester } from "@/data/mock-data"
 import { useCourses } from "@/components/courses/course-provider"
+import { useQuestions } from "@/components/questions/question-provider"
 
 import { CourseCard } from "./course-card"
 import { QuickActions } from "./quick-actions"
@@ -15,8 +16,9 @@ import { StatCard } from "./stat-card"
 
 export function Dashboard() {
   const { courses } = useCourses()
+  const { questions } = useQuestions()
   const courseAssessments = assessments.filter((assessment) => courses.some((course) => course.id === assessment.courseId))
-  const questionCount = courses.reduce((total, course) => total + course.questionCount, 0)
+  const questionCount = questions.length
   const assessmentCount = courses.reduce((total, course) => total + course.assessmentCount, 0)
   const draftCount = courseAssessments.filter((assessment) => assessment.status === "Draft").length
   const recentAssessments = [...courseAssessments].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5)
@@ -46,7 +48,7 @@ export function Dashboard() {
 
       <section aria-label="Dashboard statistics" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Total Courses" value={courses.length} description="Courses in your workspace" icon={BookOpen} iconClassName="bg-indigo-50 text-indigo-700" />
-        <StatCard label="Total Questions" value={questionCount} description="Ready for your assessments" icon={LibraryBig} iconClassName="bg-sky-50 text-sky-700" />
+        <StatCard label="Total Questions" value={questionCount} description="In your shared question bank" icon={LibraryBig} iconClassName="bg-sky-50 text-sky-700" />
         <StatCard label="Total Assessments" value={assessmentCount} description="Across all of your courses" icon={ClipboardList} iconClassName="bg-violet-50 text-violet-700" />
         <StatCard label="Draft Assessments" value={draftCount} description="Waiting for your next steps" icon={FilePenLine} iconClassName="bg-amber-50 text-amber-700" />
       </section>
@@ -78,7 +80,7 @@ export function Dashboard() {
 
       <RecentAssessments assessments={recentAssessments} courses={courses} totalCount={assessmentCount} />
       <p className="text-center text-xs leading-5 text-muted-foreground">
-        AssessHub prototype · Course changes are saved in this browser. Question and assessment content is sample data.
+        AssessHub prototype · Courses and questions are saved in this browser. Assessment content is sample data.
       </p>
     </div>
   )

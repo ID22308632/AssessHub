@@ -9,6 +9,7 @@ import { CourseActions } from "@/components/courses/course-actions"
 import { CourseFormDialog } from "@/components/courses/course-form-dialog"
 import { useCourses } from "@/components/courses/course-provider"
 import { CourseStatusBadge } from "@/components/courses/course-status-badge"
+import { QuestionBank } from "@/components/questions/question-bank"
 import { RecentAssessments } from "@/components/dashboard/recent-assessments"
 import { StatCard } from "@/components/dashboard/stat-card"
 import { Badge } from "@/components/ui/badge"
@@ -107,26 +108,20 @@ export function CourseDetails({ courseId }: { courseId: string }) {
         </CardContent>
       </Card>
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        {[
-          { title: "Question Bank", icon: LibraryBig, count: course.questionCount, unit: "questions", action: "Add question", description: "Question authoring and organization will be available in a future phase." },
-          { title: "Assessments", icon: ClipboardList, count: course.assessmentCount, unit: "assessments", action: "Create assessment", description: "Assessment creation, editing, and publishing will be available in a future phase." },
-        ].map(({ title, icon: Icon, count, unit, action, description }) => (
-          <Card key={title} className="shadow-xs ring-border [--card-spacing:--spacing(6)]">
-            <CardHeader>
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className="flex items-center gap-2 text-lg font-semibold"><Icon className="size-5 text-primary" aria-hidden="true" />{title}</h2>
-                <Badge variant="secondary" className="h-6">Coming soon</Badge>
-              </div>
-            </CardHeader>
-            <CardContent className="flex flex-1 flex-col items-start gap-4">
-              <p className="text-base font-medium">{count} {unit} linked to this course</p>
-              <p className="flex-1 text-sm leading-6 text-muted-foreground">{description}</p>
-              <Button disabled variant="outline" className="h-auto min-h-10 max-w-full whitespace-normal bg-card px-4 py-2">{action} · Coming soon</Button>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+      <QuestionBank courseId={course.id} compact />
+
+      <Card className="shadow-xs ring-border [--card-spacing:--spacing(5)]">
+        <CardHeader>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="flex items-center gap-2 text-lg font-semibold"><ClipboardList className="size-5 text-primary" aria-hidden="true" />Assessments</h2>
+            <Badge variant="secondary" className="h-6">Coming soon</Badge>
+          </div>
+        </CardHeader>
+        <CardContent className="flex flex-wrap items-center justify-between gap-4">
+          <p className="max-w-2xl text-sm leading-6 text-muted-foreground">{course.assessmentCount} assessments linked to this course. Assessment creation, editing, and publishing will be available in a future phase.</p>
+          <Button disabled variant="outline" className="h-auto min-h-10 max-w-full whitespace-normal bg-card px-4 py-2">Create assessment · Coming soon</Button>
+        </CardContent>
+      </Card>
 
       {courseAssessments.length > 0 && (
         <div className="space-y-3">

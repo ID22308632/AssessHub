@@ -14,6 +14,7 @@ export interface Course {
   code: string
   title: string
   studentCount: number
+  /** Derived from actual question records in CourseProvider; legacy saved counts are ignored. */
   questionCount: number
   assessmentCount: number
   color: "indigo" | "sky" | "violet" | "teal"
